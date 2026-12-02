@@ -48,7 +48,6 @@ const (
 	DefaultNetwork        = "tcp"
 	DefaultAddress        = ":9443"
 	DefaultMaxRecvMsgSize = 1024 * 1024 * 4
-	DefaultMaxSendMsgSize = 1024 * 1024 * 4
 	DefaultMetricsAddress = ":8080"
 )
 
@@ -202,7 +201,6 @@ func Serve(fn v1.FunctionRunnerServiceServer, o ...ServeOption) error {
 		Network:         DefaultNetwork,
 		Address:         DefaultAddress,
 		MaxRecvMsgSize:  DefaultMaxRecvMsgSize,
-		MaxSendMsgSize:  DefaultMaxSendMsgSize,
 		MetricsAddress:  DefaultMetricsAddress,
 		MetricsRegistry: prometheus.DefaultRegisterer.(*prometheus.Registry), // Use default registry
 	}
@@ -226,8 +224,10 @@ func Serve(fn v1.FunctionRunnerServiceServer, o ...ServeOption) error {
 	// Create server options
 	serverOpts := []grpc.ServerOption{
 		grpc.MaxRecvMsgSize(so.MaxRecvMsgSize),
-		grpc.MaxSendMsgSize(so.MaxSendMsgSize),
 		grpc.Creds(so.Credentials),
+	}
+	if so.MaxSendMsgSize > 0 {
+		serverOpts = append(serverOpts, grpc.MaxSendMsgSize(so.MaxSendMsgSize))
 	}
 
 	// Build interceptors based on options

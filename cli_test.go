@@ -36,6 +36,7 @@ func TestCLIParse(t *testing.T) {
 	defaults := CLI{
 		Address:            ":9443",
 		MaxRecvMessageSize: 4,
+		MaxSendMessageSize: 4,
 		Network:            "tcp",
 		TTL:                response.DefaultTTL,
 	}
@@ -88,7 +89,7 @@ func TestCLIParse(t *testing.T) {
 					return c
 				}(),
 				maxRecvMsgSize: 16 * 1024 * 1024,
-				maxSendMsgSize: 16 * 1024 * 1024,
+				maxSendMsgSize: 4 * 1024 * 1024,
 			},
 		},
 		"EnvironmentVariables": {
@@ -109,7 +110,7 @@ func TestCLIParse(t *testing.T) {
 					return c
 				}(),
 				maxRecvMsgSize: 16 * 1024 * 1024,
-				maxSendMsgSize: 16 * 1024 * 1024,
+				maxSendMsgSize: 4 * 1024 * 1024,
 			},
 		},
 	}

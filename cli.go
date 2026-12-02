@@ -54,7 +54,7 @@ type CLI struct {
 	Debug              bool          `env:"DEBUG"                     help:"Emit debug logs in addition to info logs."                                                     short:"d"`
 	Insecure           bool          `env:"INSECURE"                  help:"Run without mTLS credentials. If you supply this flag --tls-server-certs-dir will be ignored."`
 	MaxRecvMessageSize int           `aliases:"max-grpc-message-size" default:"4"                                                                                          env:"MAX_RECV_MESSAGE_SIZE,MAX_GRPC_MESSAGE_SIZE"                                                                   help:"Maximum size of received messages in MB."`
-	MaxSendMessageSize int           `env:"MAX_SEND_MESSAGE_SIZE"     help:"Maximum size of sent messages in MB. Defaults to max-recv-message-size when unset."`
+	MaxSendMessageSize int           `default:"4"                     env:"MAX_SEND_MESSAGE_SIZE"                                                                          help:"Maximum size of sent messages in MB. Crossplane rejects responses larger than 4MB."`
 	Network            string        `default:"tcp"                   env:"NETWORK"                                                                                        help:"Network on which to listen for gRPC connections."`
 	TTL                time.Duration `default:"${default_ttl}"        env:"TTL"                                                                                            help:"TTL for which a response can be cached. Pass it to response.To. Set to 0 to disable caching."`
 	TLSCertsDir        string        `aliases:"tls-server-certs-dir"  env:"TLS_SERVER_CERTS_DIR"                                                                           help:"Directory containing server certs (tls.key, tls.crt) and the CA used to verify client certificates (ca.crt)." name:"tls-certs-dir"`
@@ -62,15 +62,11 @@ type CLI struct {
 
 // StandardOptions returns the ServeOptions derived from standard CLI flags.
 func (c *CLI) StandardOptions() []ServeOption {
-	sendSize := c.MaxSendMessageSize
-	if sendSize == 0 {
-		sendSize = c.MaxRecvMessageSize
-	}
 	opts := []ServeOption{
 		Listen(c.Network, c.Address),
 		Insecure(c.Insecure),
 		MaxRecvMessageSize(c.MaxRecvMessageSize * 1024 * 1024),
-		MaxSendMessageSize(sendSize * 1024 * 1024),
+		MaxSendMessageSize(c.MaxSendMessageSize * 1024 * 1024),
 	}
 	if !c.Insecure {
 		opts = append(opts, MTLSCertificates(c.TLSCertsDir))
