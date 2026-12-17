@@ -48,7 +48,6 @@ func TestGetObservedCompositeResource(t *testing.T) {
 				oxr: &resource.Composite{
 					Resource:          composite.New(),
 					ConnectionDetails: resource.ConnectionDetails{},
-					Ready:             resource.ReadyUnspecified,
 				},
 			},
 		},
@@ -115,6 +114,7 @@ func TestGetDesiredCompositeResource(t *testing.T) {
 				oxr: &resource.Composite{
 					Resource:          composite.New(),
 					ConnectionDetails: resource.ConnectionDetails{},
+					Ready:             resource.ReadyUnspecified,
 				},
 			},
 		},
