@@ -91,6 +91,8 @@ func GetDesiredCompositeResource(req *v1.RunFunctionRequest) (*resource.Composit
 	}
 
 	switch req.GetDesired().GetComposite().GetReady() {
+	case v1.Ready_READY_UNSPECIFIED:
+		xr.Ready = resource.ReadyUnspecified
 	case v1.Ready_READY_TRUE:
 		xr.Ready = resource.ReadyTrue
 	case v1.Ready_READY_FALSE:
