@@ -90,6 +90,13 @@ func GetDesiredCompositeResource(req *v1.RunFunctionRequest) (*resource.Composit
 		xr.ConnectionDetails = make(resource.ConnectionDetails)
 	}
 
+	switch req.GetDesired().GetComposite().GetReady() {
+	case v1.Ready_READY_TRUE:
+		xr.Ready = resource.ReadyTrue
+	case v1.Ready_READY_FALSE:
+		xr.Ready = resource.ReadyFalse
+	}
+
 	err := resource.AsObject(req.GetDesired().GetComposite().GetResource(), xr.Resource)
 	return xr, err
 }
