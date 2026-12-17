@@ -117,6 +117,58 @@ func TestGetDesiredCompositeResource(t *testing.T) {
 				},
 			},
 		},
+		"DesiredXRReadyTrue": {
+			reason: "We should read the readiness of the desired XR, so a function that gets and sets it does not drop readiness set earlier in the pipeline.",
+			req: &v1.RunFunctionRequest{
+				Desired: &v1.State{
+					Composite: &v1.Resource{
+						Resource: resource.MustStructJSON(`{
+							"apiVersion": "test.crossplane.io/v1",
+							"kind": "XR"
+						}`),
+						Ready: v1.Ready_READY_TRUE,
+					},
+				},
+			},
+			want: want{
+				oxr: &resource.Composite{
+					Resource: &composite.Unstructured{Unstructured: unstructured.Unstructured{
+						Object: map[string]any{
+							"apiVersion": "test.crossplane.io/v1",
+							"kind":       "XR",
+						},
+					}},
+					ConnectionDetails: resource.ConnectionDetails{},
+					Ready:             resource.ReadyTrue,
+				},
+			},
+		},
+		"DesiredXRReadyFalse": {
+			reason: "We should read a not-ready desired XR as not ready, not as unspecified.",
+			req: &v1.RunFunctionRequest{
+				Desired: &v1.State{
+					Composite: &v1.Resource{
+						Resource: resource.MustStructJSON(`{
+							"apiVersion": "test.crossplane.io/v1",
+							"kind": "XR"
+						}`),
+						Ready: v1.Ready_READY_FALSE,
+					},
+				},
+			},
+			want: want{
+				oxr: &resource.Composite{
+					Resource: &composite.Unstructured{Unstructured: unstructured.Unstructured{
+						Object: map[string]any{
+							"apiVersion": "test.crossplane.io/v1",
+							"kind":       "XR",
+						},
+					}},
+					ConnectionDetails: resource.ConnectionDetails{},
+					Ready:             resource.ReadyFalse,
+				},
+			},
+		},
 		"DesiredXR": {
 			reason: "We should return the XR read from the request.",
 			req: &v1.RunFunctionRequest{
