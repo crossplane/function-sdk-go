@@ -56,6 +56,7 @@ type ServeOptions struct {
 	Network        string
 	Address        string
 	MaxRecvMsgSize int
+	MaxSendMsgSize int
 	Credentials    credentials.TransportCredentials
 	HealthServer   healthgrpc.HealthServer
 
@@ -142,6 +143,15 @@ func MaxRecvMessageSize(sz int) ServeOption {
 	}
 }
 
+// MaxSendMessageSize returns a ServeOption to set the max message size in bytes the server can send.
+// If this is not set, gRPC uses the default limit.
+func MaxSendMessageSize(sz int) ServeOption {
+	return func(o *ServeOptions) error {
+		o.MaxSendMsgSize = sz
+		return nil
+	}
+}
+
 // WithHealthServer lets the server start with a health server that can be called
 // to verify that the server is ready to accept connections.
 //
@@ -215,6 +225,9 @@ func Serve(fn v1.FunctionRunnerServiceServer, o ...ServeOption) error {
 	serverOpts := []grpc.ServerOption{
 		grpc.MaxRecvMsgSize(so.MaxRecvMsgSize),
 		grpc.Creds(so.Credentials),
+	}
+	if so.MaxSendMsgSize > 0 {
+		serverOpts = append(serverOpts, grpc.MaxSendMsgSize(so.MaxSendMsgSize))
 	}
 
 	// Build interceptors based on options
