@@ -133,12 +133,12 @@ func TestGetDesiredCompositeResource(t *testing.T) {
 			},
 			want: want{
 				oxr: &resource.Composite{
-					Resource: &composite.Unstructured{Unstructured: unstructured.Unstructured{
+					Resource: &composite.Unstructured{
 						Object: map[string]any{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind":       "XR",
 						},
-					}},
+					},
 					ConnectionDetails: resource.ConnectionDetails{},
 					Ready:             resource.ReadyTrue,
 				},
@@ -159,12 +159,12 @@ func TestGetDesiredCompositeResource(t *testing.T) {
 			},
 			want: want{
 				oxr: &resource.Composite{
-					Resource: &composite.Unstructured{Unstructured: unstructured.Unstructured{
+					Resource: &composite.Unstructured{
 						Object: map[string]any{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind":       "XR",
 						},
-					}},
+					},
 					ConnectionDetails: resource.ConnectionDetails{},
 					Ready:             resource.ReadyFalse,
 				},
