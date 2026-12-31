@@ -22,8 +22,6 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/yaml"
 )
@@ -74,14 +72,10 @@ func ExampleFrom() {
 
 	// Create a strongly typed runtime.Object using our test resource.
 	tr := &TestResource{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: TestResourceAPIVersion,
-			Kind:       TestResourceKind,
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Labels: map[string]string{
-				"coolness": "high",
-			},
+		APIVersion: TestResourceAPIVersion,
+		Kind:       TestResourceKind,
+		Labels: map[string]string{
+			"coolness": "high",
 		},
 		Spec: TestResourceSpec{
 			ForProvider: TestResourceParameters{
@@ -135,13 +129,9 @@ func TestFrom(t *testing.T) {
 			reason: "A resource with metadata should not grow any extra metadata fields during conversion",
 			args: args{
 				o: &TestResource{
-					TypeMeta: metav1.TypeMeta{
-						APIVersion: TestResourceAPIVersion,
-						Kind:       TestResourceKind,
-					},
-					ObjectMeta: metav1.ObjectMeta{
-						Name: "cool-resource",
-					},
+					APIVersion: TestResourceAPIVersion,
+					Kind:       TestResourceKind,
+					Name:       "cool-resource",
 					Spec: TestResourceSpec{
 						ForProvider: TestResourceParameters{
 							Region: new("us-east-2"),
@@ -150,7 +140,7 @@ func TestFrom(t *testing.T) {
 				},
 			},
 			want: want{
-				cd: &Unstructured{Unstructured: unstructured.Unstructured{Object: map[string]any{
+				cd: &Unstructured{Object: map[string]any{
 					"apiVersion": TestResourceGroupVersion.String(),
 					"kind":       TestResourceKind,
 					"metadata": map[string]any{
@@ -164,17 +154,15 @@ func TestFrom(t *testing.T) {
 					"status": map[string]any{
 						"observedGeneration": float64(0),
 					},
-				}}},
+				}},
 			},
 		},
 		"WithoutMetadata": {
 			reason: "A resource with no metadata should not grow a metadata object during conversion",
 			args: args{
 				o: &TestResource{
-					TypeMeta: metav1.TypeMeta{
-						APIVersion: TestResourceAPIVersion,
-						Kind:       TestResourceKind,
-					},
+					APIVersion: TestResourceAPIVersion,
+					Kind:       TestResourceKind,
 					Spec: TestResourceSpec{
 						ForProvider: TestResourceParameters{
 							Region: new("us-east-2"),
@@ -183,7 +171,7 @@ func TestFrom(t *testing.T) {
 				},
 			},
 			want: want{
-				cd: &Unstructured{Unstructured: unstructured.Unstructured{Object: map[string]any{
+				cd: &Unstructured{Object: map[string]any{
 					"apiVersion": TestResourceGroupVersion.String(),
 					"kind":       TestResourceKind,
 					"spec": map[string]any{
@@ -194,7 +182,7 @@ func TestFrom(t *testing.T) {
 					"status": map[string]any{
 						"observedGeneration": float64(0),
 					},
-				}}},
+				}},
 			},
 		},
 	}
