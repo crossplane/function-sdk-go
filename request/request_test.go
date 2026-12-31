@@ -68,12 +68,12 @@ func TestGetObservedCompositeResource(t *testing.T) {
 			},
 			want: want{
 				oxr: &resource.Composite{
-					Resource: &composite.Unstructured{Unstructured: unstructured.Unstructured{
+					Resource: &composite.Unstructured{
 						Object: map[string]any{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind":       "XR",
 						},
-					}},
+					},
 					ConnectionDetails: resource.ConnectionDetails{
 						"super": []byte("secret"),
 					},
@@ -133,12 +133,12 @@ func TestGetDesiredCompositeResource(t *testing.T) {
 			},
 			want: want{
 				oxr: &resource.Composite{
-					Resource: &composite.Unstructured{Unstructured: unstructured.Unstructured{
+					Resource: &composite.Unstructured{
 						Object: map[string]any{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind":       "XR",
 						},
-					}},
+					},
 					ConnectionDetails: resource.ConnectionDetails{},
 					Ready:             resource.ReadyTrue,
 				},
@@ -159,12 +159,12 @@ func TestGetDesiredCompositeResource(t *testing.T) {
 			},
 			want: want{
 				oxr: &resource.Composite{
-					Resource: &composite.Unstructured{Unstructured: unstructured.Unstructured{
+					Resource: &composite.Unstructured{
 						Object: map[string]any{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind":       "XR",
 						},
-					}},
+					},
 					ConnectionDetails: resource.ConnectionDetails{},
 					Ready:             resource.ReadyFalse,
 				},
@@ -187,12 +187,12 @@ func TestGetDesiredCompositeResource(t *testing.T) {
 			},
 			want: want{
 				oxr: &resource.Composite{
-					Resource: &composite.Unstructured{Unstructured: unstructured.Unstructured{
+					Resource: &composite.Unstructured{
 						Object: map[string]any{
 							"apiVersion": "test.crossplane.io/v1",
 							"kind":       "XR",
 						},
-					}},
+					},
 					ConnectionDetails: resource.ConnectionDetails{
 						"super": []byte("secret"),
 					},
@@ -254,12 +254,12 @@ func TestGetObservedComposedResources(t *testing.T) {
 			want: want{
 				ocds: map[resource.Name]resource.ObservedComposed{
 					"observed-composed-resource": {
-						Resource: &composed.Unstructured{Unstructured: unstructured.Unstructured{
+						Resource: &composed.Unstructured{
 							Object: map[string]any{
 								"apiVersion": "test.crossplane.io/v1",
 								"kind":       "Composed",
 							},
-						}},
+						},
 						ConnectionDetails: resource.ConnectionDetails{
 							"super": []byte("secret"),
 						},
@@ -319,12 +319,12 @@ func TestGetDesiredComposedResources(t *testing.T) {
 			want: want{
 				dcds: map[resource.Name]*resource.DesiredComposed{
 					"desired-composed-resource": {
-						Resource: &composed.Unstructured{Unstructured: unstructured.Unstructured{
+						Resource: &composed.Unstructured{
 							Object: map[string]any{
 								"apiVersion": "test.crossplane.io/v1",
 								"kind":       "Composed",
 							},
-						}},
+						},
 						Ready: resource.ReadyTrue,
 					},
 				},
